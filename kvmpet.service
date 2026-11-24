@@ -1,0 +1,16 @@
+# For a regular VM with a distribution (in a bare machine kvmpet is its own init):
+#   install -m 755 zig-out/bin/kvmpet /usr/local/bin/
+#   install -m 644 kvmpet.service /etc/systemd/system/
+#   systemctl enable --now kvmpet
+[Unit]
+Description=kvmpet: virtual pet that feeds on network packets
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/kvmpet
+Environment=PET_PORT=8080
+DynamicUser=yes
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
